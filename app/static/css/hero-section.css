@@ -1,0 +1,23 @@
+/* A parte principal de destaque da página inicial.*/
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.hero-left {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.hero-right .hero-card {
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255,122,0,.18), rgba(31,111,235,.18));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}

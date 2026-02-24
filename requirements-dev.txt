@@ -1,0 +1,9 @@
+pytest
+pytest-cov
+pytest-mock
+
+python-dotenv
+
+ruff
+black
+pre-commit

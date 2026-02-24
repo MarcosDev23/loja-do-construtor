@@ -1,0 +1,90 @@
+{% extends "base.html" %} {% block title %}Home • Loja do Construtor{% endblock
+%} {% block content %}
+<section class="hero">
+  <div class="hero-left">
+    <h1>Materiais de construção, do básico ao profissional.</h1>
+    <p class="muted">
+      Navegue por ambientes (quarto, cozinha, banheiro...) ou por categorias
+      (elétrica, pintura...).
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('products') }}"
+        >Ver produtos</a
+      >
+      <a
+        class="btn btn-ghost"
+        href="{{ url_for('products', category='Ferramentas') }}"
+        >Ferramentas</a
+      >
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-badge">Destaque</div>
+      <div class="hero-title">Entrega rápida (simulado)</div>
+      <div class="muted">Checkout simples • carrinho em session</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-row">
+    <h2>Produtos em destaque</h2>
+    <a class="link" href="{{ url_for('products') }}">Ver todos →</a>
+  </div>
+
+  <div class="grid">
+    {% for p in featured %}
+    <article class="card">
+      <div class="card-media">
+        {% if p.image %}
+        <img
+          class="card-img"
+          src="{{ url_for('static', filename='img/' ~ p.image) }}"
+          alt="{{ p.name }}"
+          loading="lazy"
+        />
+        {% else %}
+        <div class="card-img placeholder">
+          <span>{{ p.category }}</span>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="card-top">
+        <div class="tag">{{ p.category }}</div>
+        <div class="tag tag-blue">{{ p.room }}</div>
+      </div>
+
+      <h3 class="card-title">{{ p.name }}</h3>
+      <p class="muted">{{ p.short_desc }}</p>
+
+      <div class="card-bottom">
+        <div class="price">R$ {{ "%.2f"|format(p.price) }}</div>
+
+        <div class="card-actions">
+          <a
+            class="btn btn-ghost btn-sm"
+            href="{{ url_for('product_page', pid=p.id) }}"
+            >Ver</a
+          >
+
+          <form
+            class="inline-form"
+            method="post"
+            action="{{ url_for('cart_add', pid=p.id) }}"
+          >
+            <input type="hidden" name="qty" value="1" />
+            <button class="btn btn-primary btn-sm" type="submit">
+              Adicionar
+            </button>
+          </form>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

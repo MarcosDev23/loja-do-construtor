@@ -1,0 +1,119 @@
+{% extends "base.html" %} {% block title %}Pedido {{ order.get("id", "") }} •
+Loja do Construtor{% endblock %} {% block content %}
+<section class="section">
+  <div class="order-grid">
+    <!-- CONFIRMAÇÃO -->
+    <div class="card order-card">
+      <div class="order-head">
+        <div class="order-icon">✓</div>
+
+        <div>
+          <h2 style="margin: 0">Pedido confirmado</h2>
+          <div class="muted">
+            Número do pedido: <b>#{{ order.get("id", "") }}</b>
+          </div>
+        </div>
+
+        <span class="order-status">{{ order.get("status", "—") }}</span>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="order-info">
+        <div class="muted">
+          Método: <b>{{ order.get("method", "")|upper }}</b>
+        </div>
+      </div>
+
+      <!-- Instruções (simulado) -->
+      {% if order.get("method") == "pix" %}
+      <div class="order-box">
+        <b>PIX (simulado)</b>
+        <div class="muted small">
+          Copie o código abaixo e “pague” no seu banco (simulação).
+        </div>
+        <code class="order-code">
+          00020126LOJADOCONSTRUTOR{{ order.get("id","") }}520400005303986540{{
+          "%.2f"|format(order.get("total", 0)) }}
+        </code>
+      </div>
+      {% elif order.get("method") == "boleto" %}
+      <div class="order-box">
+        <b>Boleto (simulado)</b>
+        <div class="muted small">Linha digitável fictícia (somente MVP).</div>
+        <code class="order-code">
+          34191.79001 01043.510047 91020.150008 9 {{ order.get("id","") }}
+        </code>
+      </div>
+      {% else %}
+      <div class="order-box">
+        <b>Cartão (simulado)</b>
+        <div class="muted small">
+          Neste MVP não processamos cartão. Em produção, integraremos um
+          gateway.
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="order-actions">
+        <a class="btn btn-ghost" href="{{ url_for('products') }}"
+          >Continuar comprando</a
+        >
+        <a class="btn btn-primary" href="{{ url_for('products') }}"
+          >Voltar para produtos</a
+        >
+      </div>
+    </div>
+
+    <!-- RESUMO -->
+    <aside class="card">
+      <h3 class="card-title" style="margin-bottom: 12px">Resumo do pedido</h3>
+
+      <div class="summary-list">
+        {% for it in order.get("items", []) %} {% set it_name = it.get("name",
+        "—") %} {% set it_qty = it.get("qty", 0) %} {% set it_price =
+        it.get("price", 0) %} {% set it_subtotal = it.get("subtotal", 0) %}
+
+        <div class="summary-row">
+          <div class="summary-left">
+            <div class="summary-name">{{ it_name }}</div>
+            <div class="muted small">
+              {{ it_qty }} × R$ {{ "%.2f"|format(it_price) }}
+            </div>
+          </div>
+          <div class="summary-right">R$ {{ "%.2f"|format(it_subtotal) }}</div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <hr class="divider" />
+
+      {% set items_total = order.get("items_total", 0) %} {% set shipping =
+      order.get("shipping", 0) %} {% set shipping_days =
+      order.get("shipping_days", "") %} {% set total = order.get("total", 0) %}
+
+      <div class="summary-row">
+        <div>Itens</div>
+        <div><b>R$ {{ "%.2f"|format(items_total) }}</b></div>
+      </div>
+
+      <div class="summary-row">
+        <div>
+          Frete
+          <span class="muted small">{{ shipping_days }}</span>
+        </div>
+        <div><b>R$ {{ "%.2f"|format(shipping) }}</b></div>
+      </div>
+
+      <div class="summary-total" style="margin-top: 8px">
+        <span>Total</span>
+        <b>R$ {{ "%.2f"|format(total) }}</b>
+      </div>
+
+      <div class="muted small" style="margin-top: 10px">
+        *Pedido e pagamento são simulados neste MVP.
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %} {% block title %}Produtos • Loja do Construtor{%
+endblock %} {% block content %}
+<section class="section">
+  <div class="section-row">
+    <h2>Produtos</h2>
+
+    <div class="muted">
+      {% if category %}Categoria: <b>{{ category }}</b>{% endif %} {% if room
+      %}{% if category %} • {% endif %}Ambiente: <b>{{ room }}</b>{% endif %} {%
+      if q %}{% if category or room %} • {% endif %}Busca: <b>{{ q }}</b>{%
+      endif %}
+    </div>
+  </div>
+
+  {% if products|length == 0 %}
+  <div class="card">
+    Nenhum produto encontrado.
+    <div style="margin-top: 10px">
+      <a class="btn btn-ghost" href="{{ url_for('products') }}"
+        >Limpar filtros</a
+      >
+    </div>
+  </div>
+  {% else %}
+  <div class="grid">
+    {% for p in products %}
+    <article class="card">
+      <div class="card-media">
+        {% if p.image %}
+        <img
+          class="card-img"
+          src="{{ url_for('static', filename='img/' ~ p.image) }}"
+          alt="{{ p.name }}"
+          loading="lazy"
+        />
+        {% else %}
+        <div class="card-img placeholder">
+          <span>{{ p.category }}</span>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="card-top">
+        <div class="tag">{{ p.category }}</div>
+        <div class="tag tag-blue">{{ p.room }}</div>
+      </div>
+
+      <h3 class="card-title">{{ p.name }}</h3>
+      <p class="muted">{{ p.short_desc }}</p>
+
+      <div class="card-bottom">
+        <div class="price">R$ {{ "%.2f"|format(p.price) }}</div>
+
+        <div class="card-actions">
+          <a
+            class="btn btn-ghost btn-sm"
+            href="{{ url_for('product_page', pid=p.id) }}"
+            >Ver</a
+          >
+
+          <form
+            class="inline-form"
+            method="post"
+            action="{{ url_for('cart_add', pid=p.id) }}"
+          >
+            <input type="hidden" name="qty" value="1" />
+            <button class="btn btn-primary btn-sm" type="submit">
+              Adicionar
+            </button>
+          </form>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

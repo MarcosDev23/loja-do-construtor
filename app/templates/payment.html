@@ -1,0 +1,129 @@
+{% extends "base.html" %} {% block title %}Pagamento • Loja do Construtor{%
+endblock %} {% block content %}
+<section class="section">
+  <div class="section-row">
+    <h2>Pagamento</h2>
+    <a class="btn btn-ghost" href="{{ url_for('checkout') }}">Voltar</a>
+  </div>
+
+  <div class="checkout-grid">
+    <!-- MÉTODO -->
+    <form
+      method="post"
+      action="{{ url_for('payment_post') }}"
+      class="card pay-card"
+    >
+      <h3 class="card-title" style="margin-bottom: 12px">Escolha o método</h3>
+
+      <label class="pay-option">
+        <input type="radio" name="method" value="pix" checked />
+        <div class="pay-ui">
+          <div class="pay-head">
+            <b>PIX</b>
+            <span class="pay-badge">Recomendado</span>
+          </div>
+          <div class="muted small">Aprovação instantânea (simulado).</div>
+        </div>
+      </label>
+
+      <label class="pay-option">
+        <input type="radio" name="method" value="card" />
+        <div class="pay-ui">
+          <div class="pay-head"><b>Cartão</b></div>
+          <div class="muted small">Formulário real entra depois (gateway).</div>
+        </div>
+      </label>
+
+      <label class="pay-option">
+        <input type="radio" name="method" value="boleto" />
+        <div class="pay-ui">
+          <div class="pay-head"><b>Boleto</b></div>
+          <div class="muted small">Gerar boleto real entra depois.</div>
+        </div>
+      </label>
+
+      <hr class="divider" />
+
+      <button class="btn btn-primary" type="submit">Finalizar pedido</button>
+
+      <div class="muted small" style="margin-top: 10px">
+        Nota: neste MVP não existe cobrança real. Depois integramos um provedor
+        de pagamento.
+      </div>
+    </form>
+
+    <!-- RESUMO -->
+    <aside class="card">
+      <h3 class="card-title" style="margin-bottom: 12px">Resumo</h3>
+
+      <div class="summary-list">
+        <div class="muted small">
+          Cliente: <b>{{ customer.get("name","") }}</b>
+        </div>
+        <div class="muted small">
+          Endereço: {{ customer.get("address","") }} • {{
+          customer.get("city","") }}
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="summary-list">
+        {% for p, qty, subtotal in items %}
+        <div class="summary-row">
+          <div class="summary-left">
+            <div class="summary-name">{{ p.name }}</div>
+            <div class="muted small">
+              {{ qty }} × R$ {{ "%.2f"|format(p.price) }}
+            </div>
+          </div>
+          <div class="summary-right">R$ {{ "%.2f"|format(subtotal) }}</div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <hr class="divider" />
+
+      <div class="summary-row">
+        <div>Itens</div>
+        <div><b>R$ {{ "%.2f"|format(total) }}</b></div>
+      </div>
+
+      {% if shipping and shipping > 0 %}
+      <div class="summary-row">
+        <div>
+          Frete
+          <span class="muted small">{{ shipping_days }}</span>
+        </div>
+        <div><b>R$ {{ "%.2f"|format(shipping) }}</b></div>
+      </div>
+
+      <div class="summary-row total">
+        <div>Total</div>
+        <div><b>R$ {{ "%.2f"|format(grand_total) }}</b></div>
+      </div>
+      {% else %}
+      <div class="card" style="margin-top: 10px; padding: 12px">
+        <b>Frete ainda não calculado</b>
+        <div class="muted small" style="margin-top: 4px">
+          Volte ao checkout e calcule o frete para ver o total final.
+        </div>
+      </div>
+
+      <div class="summary-row">
+        <div>
+          Frete
+          <span class="muted small">—</span>
+        </div>
+        <div><b>—</b></div>
+      </div>
+
+      <div class="summary-row total">
+        <div>Total</div>
+        <div><b>R$ {{ "%.2f"|format(total) }}</b></div>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

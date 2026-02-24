@@ -1,0 +1,482 @@
+/* Elementos reutilizáveis como botões, chips (filtros), tags e avisos (toasts).*/
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  padding: 10px 12px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-sm { padding: 8px 10px; border-radius: 10px; font-size: 13px; }
+.btn-primary { background: var(--orange); color: #fff; }
+.btn-ghost { background: #fff; border-color: var(--line); color: var(--black); }
+.btn-danger { background: #fff; border-color: #fecaca; color: #b91c1c; }
+
+/* Chips e Filtros */
+.chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chip {
+  text-decoration: none;
+  color: var(--black);
+  background: #f3f4f6;
+  border: 1px solid #f3f4f6;
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.chip-outline { background: #fff; border-color: var(--line); }
+
+/* Tags */
+.tag {
+  font-size: 12px;
+  background: rgba(255,122,0,.14);
+  color: #8a3b00;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,122,0,.25);
+}
+
+/* Toasts */
+.toasts { display: grid; gap: 10px; margin-bottom: 14px; }
+.toast { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+
+
+
+.card-top .tag,
+.card-top .tag-blue{
+  display: inline-flex;
+  width: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Ações dentro do card (Ver / Adicionar) */
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Form inline para não quebrar o layout */
+.inline-form {
+  margin: 0;
+  padding: 0;
+}
+
+/* Evita o botão "crescer" e desalinha */
+.inline-form button {
+  white-space: nowrap;
+}
+
+
+.product-price {
+  font-size: 24px;
+  font-weight: 900;
+  margin: 12px 0;
+}
+
+.product-actions .inline-form {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.qty-label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.qty-input {
+  width: 120px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+
+/* =========================
+   Barra de filtros (menu + chips)
+========================= */
+.filters-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 0 16px 0;
+}
+
+.filters-col {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filters-grow {
+  flex: 1;
+  min-width: 320px;
+}
+
+/* =========================
+   Dropdown (Categorias)
+========================= */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* remove o marcador padrão do summary */
+.dropdown-summary::-webkit-details-marker {
+  display: none;
+}
+.dropdown-caret {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dropdown[open] .dropdown-caret {
+  transform: rotate(180deg);
+}
+
+/* painel do dropdown */
+.dropdown-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 20;
+
+  width: min(520px, calc(100vw - 32px));
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* chips: evita esticar */
+.chips .chip {
+  display: inline-flex;
+  width: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* chip ativo */
+.chip.is-active {
+  background: var(--black);
+  border-color: var(--black);
+  color: #fff;
+}
+
+.chip.chip-outline.is-active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+/* chip limpar */
+.chip-clear {
+  background: #fff;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+.chip-clear:hover {
+  border-color: var(--orange);
+  color: var(--black);
+}
+
+
+/* =========================
+   Sticky footer (rodapé no final)
+========================= */
+html, body {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1; /* empurra o footer para o fim */
+}
+
+
+/* =========================
+   Footer profissional (faixa)
+========================= */
+.footer {
+  margin-top: 28px;
+}
+
+.footer-top {
+  background: var(--black);
+  color: #fff;
+  border-top: 3px solid var(--orange);
+}
+
+.footer-grid {
+  padding: 22px 0;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.footer-badge {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 122, 0, 0.18);
+  border: 1px solid rgba(255, 122, 0, 0.35);
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.footer-title {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.footer-subtitle {
+  margin-top: 2px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.footer-note {
+  margin-top: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.4;
+}
+
+.footer-col {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.footer-heading {
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 4px;
+}
+
+.footer-link {
+  text-decoration: none;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.70);
+}
+.footer-link:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(31, 111, 235, 0.7);
+}
+
+.footer-text {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.70);
+}
+
+.footer-muted {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.footer-bottom {
+  background: #0b1223; /* variação do preto */
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.footer-bottom-row {
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mini-badge {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Responsivo */
+@media (max-width: 980px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================
+   Imagens (cards e produto)
+========================= */
+.card-media {
+  margin-bottom: 10px;
+}
+
+.card-img {
+  width: 100%;
+  height: 140px;
+  border-radius: 14px;
+  object-fit: contain;   /* <- importante para fotos com fundo branco */
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 10px;         /* dá um “respiro” bonito */
+}
+
+.product-img {
+  width: 100%;
+  height: 360px;
+  border-radius: 16px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 14px;
+}
+
+
+.card-title {
+  margin: 6px 0 8px 0;
+}
+
+.card .muted {
+  margin: 0 0 10px 0;
+}
+
+/* empurra o card-bottom para o final */
+.card-bottom {
+  margin-top: auto;
+}
+
+.card {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+
+.tag {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.card-top {
+  gap: 6px;
+}
+
+.no-js-only { display: inline-flex; }
+
+/* quando JS estiver ativo, some */
+.js .no-js-only { display: none; }
+
+
+
+/* Notices (avisos) */
+.notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f7f7f8;
+  border: 1px solid rgba(0,0,0,.08);
+}
+
+.notice .notice-title {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.notice .notice-text {
+  margin-top: 3px;
+  font-size: 13px;
+  opacity: .85;
+}
+
+.notice::before {
+  content: "!";
+  width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  font-weight: 800;
+  background: rgba(0,0,0,.08);
+}
+
+/* Variações */
+.notice.warn {
+  background: rgba(255, 140, 0, .10);
+  border-color: rgba(255, 140, 0, .35);
+}
+.notice.warn::before { background: rgba(255, 140, 0, .20); }
+
+.notice.info {
+  background: rgba(0, 120, 255, .10);
+  border-color: rgba(0, 120, 255, .35);
+}
+.notice.info::before { background: rgba(0, 120, 255, .20); content: "i"; }
+
+.notice.success {
+  background: rgba(0, 170, 90, .10);
+  border-color: rgba(0, 170, 90, .35);
+}
+.notice.success::before { background: rgba(0, 170, 90, .20); content: "✓"; }
+
+.notice.danger {
+  background: rgba(220, 40, 40, .10);
+  border-color: rgba(220, 40, 40, .35);
+}
+.notice.danger::before { background: rgba(220, 40, 40, .20); content: "×"; }

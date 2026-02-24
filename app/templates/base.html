@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Loja do Construtor{% endblock %}</title>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="container header-row">
+        <a class="brand" href="{{ url_for('home') }}">
+          <span class="brand-badge">LC</span>
+          <span class="brand-text">Loja do Construtor</span>
+        </a>
+
+        <form class="search" action="{{ url_for('products') }}" method="get">
+          <input
+            name="q"
+            placeholder="Buscar: tinta, furadeira, torneira..."
+            value="{{ request.args.get('q', '') }}"
+          />
+          <button class="btn btn-primary" type="submit">Buscar</button>
+        </form>
+
+        <nav class="topnav">
+          <a href="{{ url_for('products') }}">Produtos</a>
+          <a class="cart-link" href="{{ url_for('cart') }}">
+            Carrinho
+            <span class="cart-pill" data-cart-count>{{ cart_count }}</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="container filters-row">
+        <!-- MENU CATEGORIAS -->
+        <div class="filters-col">
+          <details class="dropdown">
+            <summary class="chip chip-outline dropdown-summary">
+              Categorias
+              <span class="dropdown-caret">▾</span>
+            </summary>
+
+            <div class="dropdown-panel">
+              {% set current_category = request.args.get('category', '') %} {%
+              for c in CATEGORIES %}
+              <a
+                class="chip chip-outline {{ 'is-active' if current_category == c else '' }}"
+                href="{{ url_for(
+                    'products',
+                    category=c,
+                    room=request.args.get('room',''),
+                    q=request.args.get('q','')
+                  ) }}"
+              >
+                {{ c }}
+              </a>
+              {% endfor %}
+
+              <a
+                class="chip chip-clear"
+                href="{{ url_for(
+                  'products',
+                  room=request.args.get('room',''),
+                  q=request.args.get('q','')
+                ) }}"
+              >
+                Limpar categoria
+              </a>
+            </div>
+          </details>
+        </div>
+
+        <!-- AMBIENTES AO LADO -->
+        <div class="filters-col filters-grow">
+          <div class="chips">
+            <span class="chip-label">Ambientes</span>
+
+            {% set current_room = request.args.get('room', '') %} {% for r in
+            ROOMS %}
+            <a
+              class="chip {{ 'is-active' if current_room == r else '' }}"
+              href="{{ url_for(
+                  'products',
+                  room=r,
+                  category=request.args.get('category',''),
+                  q=request.args.get('q','')
+                ) }}"
+            >
+              {{ r }}
+            </a>
+            {% endfor %}
+
+            <a
+              class="chip chip-clear"
+              href="{{ url_for(
+                'products',
+                category=request.args.get('category',''),
+                q=request.args.get('q','')
+              ) }}"
+            >
+              Limpar ambiente
+            </a>
+
+            <a class="chip chip-clear" href="{{ url_for('products') }}">
+              Limpar tudo
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main">
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div class="toasts">
+        {% for category, msg in messages %}
+        <div class="toast toast-{{ category }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %} {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="container footer-grid">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <span class="footer-badge">LC</span>
+              <div>
+                <div class="footer-title">Loja do Construtor</div>
+                <div class="footer-subtitle">
+                  Materiais de construção • do básico ao profissional
+                </div>
+              </div>
+            </div>
+
+            <div class="footer-note">
+              MVP em Flask • Tema laranja/azul/preto • Interface limpa e
+              responsiva
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <div class="footer-heading">Atalhos</div>
+            <a class="footer-link" href="{{ url_for('home') }}">Home</a>
+            <a class="footer-link" href="{{ url_for('products') }}">Produtos</a>
+            <a class="footer-link" href="{{ url_for('cart') }}">Carrinho</a>
+          </div>
+
+          <div class="footer-col">
+            <div class="footer-heading">Categorias</div>
+            {% for c in CATEGORIES %}
+            <a class="footer-link" href="{{ url_for('products', category=c) }}"
+              >{{ c }}</a
+            >
+            {% endfor %}
+          </div>
+
+          <div class="footer-col">
+            <div class="footer-heading">Contato</div>
+            <div class="footer-text">WhatsApp: (00) 00000-0000</div>
+            <div class="footer-text">E-mail: contato@lojadoconstrutor.com</div>
+            <div class="footer-text">Atendimento: Seg–Sex • 08:00–18:00</div>
+            <div class="footer-text footer-muted">*Dados fictícios (MVP)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container footer-bottom-row">
+          <div class="footer-muted">
+            © 2026 Loja do Construtor • Todos os direitos reservados
+          </div>
+          <div class="footer-badges">
+            <span class="mini-badge">PIX</span>
+            <span class="mini-badge">Cartão</span>
+            <span class="mini-badge">Boleto</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

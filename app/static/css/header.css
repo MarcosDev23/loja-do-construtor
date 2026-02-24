@@ -1,0 +1,70 @@
+/*Focado na navegação superior, busca e logo.*/
+
+.header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--black);
+  font-weight: 700;
+}
+
+.brand-badge {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  background: var(--black);
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 800;
+}
+
+.search {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+}
+
+.search input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+}
+
+.topnav {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.topnav a {
+  text-decoration: none;
+  color: var(--black);
+  font-weight: 600;
+}
+
+.cart-pill {
+  display: inline-block;
+  min-width: 26px;
+  text-align: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 12px;
+  margin-left: 6px;
+}
+

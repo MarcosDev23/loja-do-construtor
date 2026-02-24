@@ -1,0 +1,168 @@
+{% extends "base.html" %} {% block title %}Carrinho • Loja do Construtor{%
+endblock %} {% block content %}
+<section class="section">
+  <div class="section-row">
+    <h2>Carrinho</h2>
+    <a class="btn btn-ghost" href="{{ url_for('products') }}"
+      >Continuar comprando</a
+    >
+  </div>
+
+  {% if items|length == 0 %}
+  <div class="card">Seu carrinho está vazio.</div>
+  {% else %}
+  <form
+    method="post"
+    action="{{ url_for('cart_update') }}"
+    class="card"
+    data-cart-form
+  >
+    <div class="table">
+      <div class="trow thead">
+        <div>Produto</div>
+        <div>Preço</div>
+        <div>Qtd</div>
+        <div>Subtotal</div>
+        <div></div>
+      </div>
+
+      {% for p, qty, subtotal in items %}
+      <div class="trow" data-product-id="{{ p.id }}">
+        <div class="cart-product">
+          <a class="cart-thumb" href="{{ url_for('product_page', pid=p.id) }}">
+            {% if p.image %}
+            <img
+              src="{{ url_for('static', filename='img/' ~ p.image) }}"
+              alt="{{ p.name }}"
+              loading="lazy"
+            />
+            {% else %}
+            <div class="cart-thumb-placeholder">LC</div>
+            {% endif %}
+          </a>
+
+          <div class="cart-meta">
+            <a class="link" href="{{ url_for('product_page', pid=p.id) }}"
+              >{{ p.name }}</a
+            >
+            <div class="muted small">{{ p.category }} • {{ p.room }}</div>
+          </div>
+        </div>
+
+        <div>R$ {{ "%.2f"|format(p.price) }}</div>
+
+        <div>
+          <div class="qty-control" data-auto-submit="1">
+            <button
+              class="qty-btn"
+              type="button"
+              data-delta="-1"
+              aria-label="Diminuir"
+            >
+              −
+            </button>
+
+            <input
+              class="qty-input"
+              type="number"
+              min="0"
+              max="99"
+              name="qty_{{ p.id }}"
+              value="{{ qty }}"
+              inputmode="numeric"
+            />
+
+            <button
+              class="qty-btn"
+              type="button"
+              data-delta="1"
+              aria-label="Aumentar"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <div data-subtotal="{{ p.id }}">
+          <b>R$ {{ "%.2f"|format(subtotal) }}</b>
+        </div>
+
+        <div>
+          <button
+            class="btn btn-danger btn-sm"
+            data-remove-id="{{ p.id }}"
+            formaction="{{ url_for('cart_remove', pid=p.id) }}"
+            formmethod="post"
+          >
+            Remover
+          </button>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="cart-actions">
+      <button class="btn btn-primary no-js-only" type="submit">
+        Atualizar
+      </button>
+
+      {% set ship = session.get("shipping_cart") if session.get("shipping_cart")
+      is mapping else {} %} {% set ship_value = ship.get("shipping", 0) %} {%
+      set ship_days = ship.get("days", "") %}
+
+      <div class="cart-totals">
+        <div class="cart-totals-row">
+          <span>Itens</span>
+          <b data-cart-items-total>R$ {{ "%.2f"|format(total) }}</b>
+        </div>
+
+        <div class="cart-totals-row">
+          <span>Frete</span>
+          <b data-cart-shipping data-shipping-value="{{ ship_value }}">
+            {% if ship_value %} R$ {{ "%.2f"|format(ship_value) }} {% else %} —
+            {% endif %}
+          </b>
+        </div>
+
+        <div class="cart-totals-row total">
+          <span>Total</span>
+          <b data-cart-grand
+            >R$ {{ "%.2f"|format(total + (ship_value or 0)) }}</b
+          >
+        </div>
+
+        <div class="ship-cart">
+          <label class="ship-field">
+            <span>CEP</span>
+            <input
+              id="cartCep"
+              placeholder="00000-000"
+              inputmode="numeric"
+              maxlength="9"
+            />
+          </label>
+
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm"
+            data-cart-ship-calc
+          >
+            Calcular frete
+          </button>
+        </div>
+
+        <div class="muted small" data-cart-ship-result>
+          {% if ship_value %} Frete salvo: {{ ship_days }} • R$ {{
+          "%.2f"|format(ship_value) }} {% else %} Informe o CEP para calcular o
+          frete (simulado). {% endif %}
+        </div>
+      </div>
+
+      <a class="btn btn-primary" href="{{ url_for('checkout') }}"
+        >Fechar pedido</a
+      >
+    </div>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

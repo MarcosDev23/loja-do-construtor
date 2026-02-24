@@ -1,0 +1,161 @@
+{% extends "base.html" %} {% block title %}Checkout • Loja do Construtor{%
+endblock %} {% block content %}
+<section class="section">
+  <div class="section-row">
+    <h2>Checkout</h2>
+    <a class="btn btn-ghost" href="{{ url_for('cart') }}">Voltar ao carrinho</a>
+  </div>
+
+  <div class="checkout-grid">
+    <form class="card" method="post" action="{{ url_for('checkout') }}">
+      <h3 class="card-title" style="margin-bottom: 12px">Dados do cliente</h3>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Nome completo</span>
+          <input name="name" required placeholder="Ex: Marcos Silva" />
+        </label>
+
+        <label class="field">
+          <span>WhatsApp</span>
+          <input name="phone" required placeholder="(11) 99999-9999" />
+        </label>
+
+        <label class="field">
+          <span>E-mail</span>
+          <input
+            name="email"
+            type="email"
+            required
+            placeholder="voce@email.com"
+          />
+        </label>
+      </div>
+
+      <hr class="divider" />
+
+      <h3 class="card-title" style="margin-bottom: 12px">Entrega</h3>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>CEP</span>
+          <input name="zip" required placeholder="00000-000" />
+        </label>
+
+        <label class="field">
+          <span>Endereço</span>
+          <input name="address" required placeholder="Rua, número" />
+        </label>
+
+        <label class="field">
+          <span>Bairro</span>
+          <input name="district" required placeholder="Bairro" />
+        </label>
+
+        <label class="field">
+          <span>Cidade</span>
+          <input name="city" required placeholder="Cidade" />
+        </label>
+      </div>
+
+      <div
+        style="
+          display: flex;
+          gap: 10px;
+          justify-content: flex-end;
+          margin-top: 14px;
+        "
+      >
+        <button class="btn btn-primary" type="submit">
+          Continuar para pagamento
+        </button>
+      </div>
+    </form>
+
+    <aside class="card">
+      <h3 class="card-title" style="margin-bottom: 12px">Resumo do pedido</h3>
+
+      {% if items|length == 0 %}
+      <div class="muted">Seu carrinho está vazio.</div>
+      <div style="margin-top: 10px">
+        <a class="btn btn-ghost" href="{{ url_for('products') }}"
+          >Ver produtos</a
+        >
+      </div>
+      {% else %}
+      <div class="summary-list">
+        {% for p, qty, subtotal in items %}
+        <div class="summary-row">
+          <div class="summary-left">
+            <div class="summary-name">{{ p.name }}</div>
+            <div class="muted small">
+              {{ qty }} × R$ {{ "%.2f"|format(p.price) }}
+            </div>
+          </div>
+          <div class="summary-right">R$ {{ "%.2f"|format(subtotal) }}</div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <hr class="divider" />
+
+      <div class="summary-row">
+        <div>Itens</div>
+        <div>
+          <b data-checkout-items-total>R$ {{ "%.2f"|format(total) }}</b>
+        </div>
+      </div>
+
+      <div class="summary-row">
+        <div>
+          Frete
+          <span class="muted small" data-checkout-ship-days
+            >{{ shipping_days }}</span
+          >
+        </div>
+        <div>
+          <b data-checkout-shipping>R$ {{ "%.2f"|format(shipping) }}</b>
+        </div>
+      </div>
+
+      <div class="summary-total" style="margin-top: 10px">
+        <span>Total</span>
+        <b data-checkout-grand>R$ {{ "%.2f"|format(grand_total) }}</b>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="ship-cart">
+        <label class="ship-field">
+          <span>CEP</span>
+          <input
+            id="checkoutCep"
+            placeholder="00000-000"
+            inputmode="numeric"
+            maxlength="9"
+          />
+        </label>
+
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm"
+          data-checkout-ship-calc
+        >
+          Calcular frete
+        </button>
+      </div>
+
+      <div
+        class="muted small"
+        data-checkout-ship-result
+        style="margin-top: 6px"
+      >
+        {% if shipping %} Frete salvo: {{ shipping_days }} • R$ {{
+        "%.2f"|format(shipping) }} {% else %} Informe o CEP para calcular o
+        frete (simulado). {% endif %}
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

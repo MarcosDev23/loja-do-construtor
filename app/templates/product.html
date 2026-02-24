@@ -1,0 +1,155 @@
+{% extends "base.html" %} {% block title %}{{ p.name }} • Loja do Construtor{%
+endblock %} {% block content %}
+<section class="section">
+  <div class="breadcrumb">
+    <a href="{{ url_for('products') }}">Produtos</a> <span>›</span>
+    <span>{{ p.name }}</span>
+  </div>
+
+  {# Galeria: usa p.images (se existir) senão cai em p.image #} {% set images =
+  (p.images if (p.images is defined and p.images) else ([p.image] if p.image
+  else [])) %}
+
+  <div class="product-page" data-price="{{ p.price }}">
+    <!-- COLUNA ESQUERDA: GALERIA -->
+    <div class="product-gallery" data-gallery>
+      <div class="product-main">
+        {% if images|length > 0 %}
+        <img
+          class="product-main-img"
+          id="productMainImg"
+          src="{{ url_for('static', filename='img/' ~ images[0]) }}"
+          alt="{{ p.name }}"
+          loading="lazy"
+        />
+        {% else %}
+        <div class="product-noimg">Sem imagem</div>
+        {% endif %}
+      </div>
+
+      {% if images|length > 1 %}
+      <div class="product-thumbs" aria-label="Miniaturas">
+        {% for img in images %}
+        <button
+          type="button"
+          class="thumb {{ 'is-active' if loop.index0 == 0 else '' }}"
+          data-src="{{ url_for('static', filename='img/' ~ img) }}"
+          aria-label="Ver imagem {{ loop.index }}"
+        >
+          <img
+            src="{{ url_for('static', filename='img/' ~ img) }}"
+            alt=""
+            loading="lazy"
+          />
+        </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- COLUNA DIREITA: INFO -->
+    <div class="product-info">
+      <div class="product-tags">
+        <span class="tag">{{ p.category }}</span>
+        <span class="tag tag-blue">{{ p.room }}</span>
+      </div>
+
+      <h1 class="product-title">{{ p.name }}</h1>
+      <p class="muted">{{ p.short_desc }}</p>
+
+      <div class="product-buy">
+        <div class="price-lg">R$ {{ "%.2f"|format(p.price) }}</div>
+
+        <form
+          class="inline-form"
+          method="post"
+          action="{{ url_for('cart_add', pid=p.id) }}"
+        >
+          <div class="qty-control" data-auto-submit="0">
+            <button
+              class="qty-btn"
+              type="button"
+              data-delta="-1"
+              aria-label="Diminuir"
+            >
+              −
+            </button>
+
+            <input
+              class="qty-input"
+              type="number"
+              min="1"
+              max="99"
+              name="qty"
+              value="1"
+              inputmode="numeric"
+            />
+
+            <button
+              class="qty-btn"
+              type="button"
+              data-delta="1"
+              aria-label="Aumentar"
+            >
+              +
+            </button>
+          </div>
+
+          <button class="btn btn-primary" type="submit">
+            Adicionar ao carrinho
+          </button>
+        </form>
+      </div>
+
+      <!-- FRETE SIMULADO -->
+      <div class="ship-card">
+        <div class="ship-head">
+          <b>Frete (simulado)</b>
+          <span class="muted small">estimativa local</span>
+        </div>
+
+        <div class="ship-row">
+          <label class="ship-field">
+            <span>CEP</span>
+            <input
+              id="shipCep"
+              placeholder="00000-000"
+              inputmode="numeric"
+              maxlength="9"
+            />
+          </label>
+
+          <button class="btn btn-primary btn-sm" type="button" data-ship-calc>
+            Calcular
+          </button>
+        </div>
+
+        <div class="ship-result muted small" data-ship-result>
+          Informe o CEP para ver prazo e valor.
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <h3 class="product-h3">Descrição</h3>
+      {% if p.long_desc is defined and p.long_desc %}
+      <p class="product-text">{{ p.long_desc }}</p>
+      {% else %}
+      <p class="product-text">
+        {{ p.short_desc }} Ideal para uso em {{ p.room|lower }} e aplicações de
+        {{ p.category|lower }}. Produto selecionado para um catálogo objetivo e
+        direto, com foco em compra rápida e retirada/entrega simples.
+      </p>
+      {% endif %}
+
+      <h3 class="product-h3">Especificações</h3>
+      <ul class="specs">
+        <li><b>Categoria:</b> {{ p.category }}</li>
+        <li><b>Ambiente sugerido:</b> {{ p.room }}</li>
+        <li><b>Garantia:</b> 90 dias (simulado)</li>
+        <li><b>Troca:</b> até 7 dias (simulado)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}
